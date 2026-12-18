@@ -4,7 +4,7 @@ Code for **Midjournal**, a speculative design artifact built in June 2023 at TID
 
 A Telegram chatbot receives a photo, asks Midjourney to describe it (`/describe`), generates a new image from the first description (`/imagine`), upscales the first image of the grid (U1) and sends it back to the user together with the description.
 
-📄 **Technical report:** Terra, K., & Sabino, B. (2023, revised 2026). *Midjournal: a speculative design exercise on generative AI and everyday photographs.* [link to the report]
+📄 **Technical report:** Terra, K., & Sabino, B. (2023, revised 2026). *Midjournal: a speculative design exercise on generative AI and everyday photographs.* [[link to the report](https://kterra.github.io/static/files/midjournal-report-en.pdf)]
 Versão em português incluída no mesmo registro.
 
 ## How it works
