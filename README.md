@@ -1,31 +1,28 @@
-# Midjournal Bot
+# Midjournal
 
-This is custom Midjourney API. Using it you could generate images by code. Working on Discord API.
+Code for **Midjournal**, a speculative design artifact built in June 2023 at TIDD/PUC-SP (course *Seminário sobre Inovação em Sistemas*, taught by Diogo Cortiz).
 
-!! Don't forget Modjourney TOS doesn't allow any automation, so this project is research only purpose !!
+A Telegram chatbot receives a photo, asks Midjourney to describe it (`/describe`), generates a new image from the first description (`/imagine`), upscales the first image of the grid (U1) and sends it back to the user together with the description.
 
-Contains: 
-- Midjournal Bot Telegram: Telegram Bot to Prompt Midjourney
-- Image Handler: send and retrieve requests to Midjourney
+📄 **Technical report:** Terra, K., & Sabino, B. (2023, revised 2026). *Midjournal: a speculative design exercise on generative AI and everyday photographs.* [link to the report]
+Versão em português incluída no mesmo registro.
 
-Installation:
-1. Create Discord account and create your server(instruction here: https://discord.com/blog/starting-your-first-discord-server)
-2. Create Midjourney account and invite Midjourney Bot to your server (instruction here: https://docs.midjourney.com/docs/invite-the-bot)
-3. Make sure generation works from your server
-4. Log in to Discord in Chrome browser, open your server's text channel, click on three points upper right corner, then More Tools and then Developer Tools.
-Select Network tab, you'll see all the network activity of your page.
-5. Now type any prompt to generate in your text channel, and after you press Enter to send message with prompt, you'll see in Network Activity new line named "interaction".
-Press on it and choose Payload tab and you'll see payload_json - that's what we need!
-Copy channelid, application_id, guild_id, session_id, version and id values, we'll need it a little bit later.
-Then move from Payload tab to Headers tab and find "authorization" field, copy it's value too.
-6. Clone this repo
-7. Open "sender_params.json" file and put all the values from paragraph 5 to it. Also fill in 'flags' field to specify special flags to your prompts
-8. Now you are ready to run files:
-- To start receiver script open terminal and type:
-python /path/to/cloned/dir/receiver.py --params /path/to/cloned/dir/sender_params.json --local_path '/path/to/folder/for/downloading/images'
-This script will show you all the generating progress and download images as soon as it will be ready
-- To send prompts for generation open another terminal and type:
-python //path/to/cloned/dir/sender.py --params /path/to/cloned/dir/sender_params.json --prompt 'your prompt here'
-9. Enjoy :)
+## How it works
 
-Take care of controling number of parralel requests - for normal and fastest work it should be not bigger than 3(in Basic and Standard plan, and 12 in Pro plan).
+| File | Role |
+| --- | --- |
+| `src/midjournal-bot.py` | Telegram bot (python-telegram-bot): receives photos, replies with the generated image and its description |
+| `src/imageHandler.py` | Talks to Midjourney inside a private Discord server: upload, `/describe`, `/imagine`, U1 upscale, polling for results |
+
+Fixed choices in the code: the first of the four descriptions and the first of the four images are always kept. The text cleanup removes non-ASCII characters, so accented letters are lost.
+
+## Important: research use only
+
+In 2023 Midjourney offered no API and only accepted commands from Discord user accounts. This code therefore automates a **user account**, which violates Discord's and Midjourney's terms of service and can lead to account termination. It was used once, with one account, on a private server, for research. The report discusses this in its Limitations and ethical issues section.
+
+The repository is kept as a record of the work. It is not maintained, and we do not recommend running it. To reproduce the idea, use an image generator that offers an official API.
+
+## Authors
+
+Kizzy Terra and Bruno Sabino
+TIDD/PUC-SP
